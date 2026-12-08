@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREMIUM HOME — Household Essentials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-sage: #c1c5b2;
+    --bg-cream: #f5f3e9;
+    --bg-charcoal: #302e2e;
+    --ink: #302e2e;
+    --ink-light: #ffffff;
+    --rule-nav: #66665d;
+    --rule-dark: #555555;
+    --rule-card: #888888;
+    --rule-soft: #aaaaaa;
+    --rule-charcoal: #b5b3ab;
+    --img-hero: #d5d4cd;
+    --img-pack: #f2f1ef;
+    --img-laundry: #e4e2d6;
+    --card-strip-1: #f5f4f1;
+    --card-strip-2: #f5f5f3;
+    --btn-hover: #4a4848;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+    --margin-page: 32px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.4;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Navigation */
+  .site-nav {
+    position: relative;
+    height: 34px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-page);
+    z-index: 40;
+  }
+
+  .site-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--rule-nav);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: drawRuleX 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes drawRuleX {
+    to { transform: scaleX(1); }
+  }
+
+  .wordmark {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .wordmark span {
+    font-weight: 300;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .nav-link, .nav-cart-btn, .nav-menu-btn {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-link::after, .nav-cart-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+
+  .nav-link:hover::after, .nav-cart-btn:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-menu-btn {
+    display: none;
+  }
+
+  .mobile-menu-panel {
+    display: none;
+    position: absolute;
+    top: 34px;
+    right: 24px;
+    width: 180px;
+    background: var(--bg-page);
+    border: 1px solid var(--rule-nav);
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 50;
+  }
+
+  .mobile-menu-panel.open {
+    display: flex;
+  }
+
+  /* Page container & ringed bands */
+  .page-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--margin-page);
+  }
+
+  .ringed-band {
+    border: 1.4px solid var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Hero */
+  .hero-section {
+    padding-top: 0;
+  }
+
+  .hero-ring {
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 465px;
+    opacity: 0;
+    animation: fadeInSimple 400ms ease-out 100ms forwards;
+  }
+
+  @keyframes fadeInSimple {
+    to { opacity: 1; }
+  }
+
+  .hero-left {
+    background: var(--bg-sage);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--rule-dark);
+  }
+
+  .hero-headline {
+    font-family: var(--font-sans);
+    font-size: 64px;
+    line-height: 66px;
+    font-weight: 300;
+    letter-spacing: -2px;
+    color: var(--ink);
+  }
+
+  .hero-line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 2px;
+  }
+
+  .hero-line {
+    display: block;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: heroLineRise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-line.l1 { animation-delay: 200ms; }
+  .hero-line.l2 { animation-delay: 290ms; }
+  .hero-line.l3 { animation-delay: 380ms; }
+
+  @keyframes heroLineRise {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .hero-copy-group {
+    opacity: 0;
+    animation: fadeInSimple 400ms ease-out 650ms forwards;
+  }
+
+  .hero-desc {
+    margin-top: 26px;
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 14px 22px;
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    background: var(--btn-hover);
+  }
+
+  .hero-cta {
+    margin-top: 30px;
+  }
+
+  .hero-cta .arrow-icon {
+    transition: transform 200ms ease;
+  }
+
+  .hero-cta:hover .arrow-icon {
+    transform: translateX(4px);
+  }
+
+  .hero-right {
+    background: var(--img-hero);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    animation: heroPhotoSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes heroPhotoSettle {
+    to { transform: scale(1); }
+  }
+
+  /* Product Categories */
+  .categories-section {
+    padding-top: 0;
+  }
+
+  .categories-ring {
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--bg-page);
+  }
+
+  .category-tile {
+    position: relative;
+    padding: 16px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-page);
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 180ms ease;
+  }
+
+  .category-tile:hover,
+  .category-tile.active {
+    background: var(--card-strip-1);
+  }
+
+  .category-tile::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule-dark);
+    transform-origin: top center;
+    transform: scaleY(0);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .category-tile:first-child::before {
+    display: none;
+  }
+
+  .categories-ring.in-view .category-tile::before {
+    transform: scaleY(1);
+  }
+
+  .categories-ring.in-view .category-tile:nth-child(2)::before { transition-delay: 0ms; }
+  .categories-ring.in-view .category-tile:nth-child(3)::before { transition-delay: 60ms; }
+  .categories-ring.in-view .category-tile:nth-child(4)::before { transition-delay: 120ms; }
+  .categories-ring.in-view .category-tile:nth-child(5)::before { transition-delay: 180ms; }
+  .categories-ring.in-view .category-tile:nth-child(6)::before { transition-delay: 240ms; }
+
+  .category-art {
+    width: 100%;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .category-art img {
+    max-height: 125px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 500ms ease, transform 250ms ease;
+  }
+
+  .categories-ring.in-view .category-art img {
+    opacity: 1;
+  }
+
+  .categories-ring.in-view .category-tile:nth-child(1) .category-art img { transition-delay: 220ms; }
+  .categories-ring.in-view .category-tile:nth-child(2) .category-art img { transition-delay: 280ms; }
+  .categories-ring.in-view .category-tile:nth-child(3) .category-art img { transition-delay: 340ms; }
+  .categories-ring.in-view .category-tile:nth-child(4) .category-art img { transition-delay: 400ms; }
+  .categories-ring.in-view .category-tile:nth-child(5) .category-art img { transition-delay: 460ms; }
+  .categories-ring.in-view .category-tile:nth-child(6) .category-art img { transition-delay: 520ms; }
+
+  .category-tile:hover .category-art img {
+    transform: scale(1.03);
+  }
+
+  .category-label {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  /* Best Sellers */
+  .bestsellers-section {
+    padding-top: 76px;
+    padding-bottom: 64px;
+    overflow: hidden;
+  }
+
+  .section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-family: var(--font-sans);
+    font-size: 48px;
+    line-height: 52px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .round-arrow-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-soft);
+    background: var(--bg-page);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+
+  .round-arrow-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .round-arrow-btn svg {
+    transition: transform 150ms ease;
+  }
+
+  .round-arrow-btn.prev:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .round-arrow-btn.next:hover svg {
+    transform: translateX(3px);
+  }
+
+  .bestsellers-bleed-wrap {
+    margin-top: 38px;
+    margin-left: max(var(--margin-page), calc((100vw - 1440px) / 2 + var(--margin-page)));
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    border-top: 1.4px solid var(--ink);
+    border-bottom: 1.4px solid var(--ink);
+    border-left: 1.4px solid var(--ink);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+  }
+
+  .bestsellers-bleed-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bestsellers-track {
+    display: flex;
+    width: max-content;
+  }
+
+  /* Product Card Pattern */
+  .product-card {
+    width: 280px;
+    flex-shrink: 0;
+    padding: 0 16px;
+    border-right: 1px solid var(--rule-card);
+    background: var(--bg-page);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bestsellers-bleed-wrap.in-view .product-card,
+  .latest-grid.in-view .product-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bestsellers-bleed-wrap.in-view .product-card:nth-child(1) { transition-delay: 0ms; }
+  .bestsellers-bleed-wrap.in-view .product-card:nth-child(2) { transition-delay: 80ms; }
+  .bestsellers-bleed-wrap.in-view .product-card:nth-child(3) { transition-delay: 160ms; }
+  .bestsellers-bleed-wrap.in-view .product-card:nth-child(4) { transition-delay: 240ms; }
+  .bestsellers-bleed-wrap.in-view .product-card:nth-child(5) { transition-delay: 320ms; }
+
+  .product-art-frame {
+    height: 305px;
+    background: var(--img-pack);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+
+  .product-art-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms ease;
+  }
+
+  .product-card:hover .product-art-frame img {
+    transform: scale(1.03);
+  }
+
+  .product-strip-top {
+    background: var(--card-strip-1);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .product-name-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .product-name-btn:hover {
+    text-decoration: underline;
+  }
+
+  .rating-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .product-strip-bottom {
+    background: var(--card-strip-2);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .product-price {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  .btn-add-sm {
+    padding: 8px 14px;
+    min-height: 32px;
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    text-transform: uppercase;
+  }
+
+  .btn-add-sm:hover {
+    background: var(--btn-hover);
+  }
+
+  /* Why Choose Us */
+  .values-band {
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+    padding: 78px 0 64px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .eyebrow-mono {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .statement-heading {
+    font-family: var(--font-sans);
+    font-size: 42px;
+    line-height: 45px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+  }
+
+  .values-heading {
+    margin-top: 18px;
+    max-width: 850px;
+    color: var(--ink-light);
+  }
+
+  .values-grid {
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .value-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .value-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ink-light);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .values-band.in-view .value-item:nth-child(1) .value-icon { opacity: 1; transition-delay: 0ms; }
+  .values-band.in-view .value-item:nth-child(2) .value-icon { opacity: 1; transition-delay: 90ms; }
+  .values-band.in-view .value-item:nth-child(3) .value-icon { opacity: 1; transition-delay: 180ms; }
+  .values-band.in-view .value-item:nth-child(4) .value-icon { opacity: 1; transition-delay: 270ms; }
+
+  .value-label {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink-light);
+  }
+
+  /* Featured Product */
+  .featured-section {
+    padding-top: 64px;
+  }
+
+  .featured-ring {
+    background: var(--bg-cream);
+    min-height: 620px;
+    padding: 32px 32px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .featured-tabs {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .featured-tab {
+    width: 25%;
+    min-height: 44px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 300;
+    text-align: left;
+    cursor: pointer;
+    background: var(--bg-page);
+    color: var(--ink);
+    transition: background-color 150ms ease, color 150ms ease;
+    text-transform: uppercase;
+  }
+
+  .featured-tab.active {
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+  }
+
+  .featured-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    flex: 1;
+    align-items: end;
+  }
+
+  .featured-info {
+    padding-bottom: 48px;
+    align-self: center;
+  }
+
+  .featured-rating {
+    margin-top: 14px;
+  }
+
+  .featured-price {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .featured-desc {
+    margin-top: 20px;
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .featured-cta {
+    margin-top: 28px;
+  }
+
+  .featured-visual {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .featured-cutout {
+    height: 560px;
+    width: auto;
+    object-fit: contain;
+    transform: translateY(40px);
+    opacity: 0;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+  }
+
+  .featured-ring.in-view .featured-cutout {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Latest Products & Catalogue Filter */
+  .latest-section {
+    padding-top: 76px;
+  }
+
+  .catalogue-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cat-input, .cat-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--rule-card);
+    border-radius: 4px;
+    background: var(--bg-page);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .cat-input {
+    width: 190px;
+  }
+
+  .cat-input:focus, .cat-select:focus {
+    border-color: var(--ink);
+  }
+
+  .latest-grid-ring {
+    margin-top: 40px;
+  }
+
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-page);
+  }
+
+  .latest-grid .product-card {
+    width: auto;
+    padding: 0;
+    border-right: 1px solid var(--rule-card);
+    border-bottom: 1px solid var(--rule-card);
+  }
+
+  .latest-grid .product-card:nth-child(4n) {
+    border-right: none;
+  }
+
+  .latest-grid .product-art-frame {
+    height: 340px;
+    margin-top: 0;
+  }
+
+  .latest-grid .product-strip-bottom {
+    margin-bottom: 0;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    padding: 48px 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+
+  /* Laundry Room Banner */
+  .laundry-section {
+    padding-top: 76px;
+  }
+
+  .laundry-ring {
+    min-height: 450px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    background: var(--bg-page);
+  }
+
+  .laundry-photo {
+    background: var(--img-laundry);
+    border-right: 1px solid var(--rule-dark);
+    overflow: hidden;
+  }
+
+  .laundry-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .laundry-copy {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .laundry-heading {
+    margin-top: 18px;
+    color: var(--ink);
+  }
+
+  .laundry-cta {
+    margin-top: 28px;
+  }
+
+  /* Customer Reviews */
+  .reviews-section {
+    padding: 80px 0;
+  }
+
+  .reviews-grid {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .review-card {
+    background: var(--bg-cream);
+    border-radius: 4px;
+    border: 1px solid var(--rule-dark);
+    padding: 28px 32px;
+    min-height: 275px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .review-quote {
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-indent: -0.45em;
+  }
+
+  .review-meta {
+    margin-top: 28px;
+  }
+
+  .review-author {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  .review-rating {
+    margin-top: 14px;
+  }
+
+  /* Newsletter */
+  .newsletter-band {
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+    padding: 150px 32px 120px;
+    text-align: center;
+  }
+
+  .newsletter-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .newsletter-heading {
+    margin-top: 20px;
+    color: var(--ink-light);
+  }
+
+  .newsletter-desc {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  .newsletter-form {
+    margin: 32px auto 0;
+    max-width: 560px;
+    display: flex;
+    gap: 14px;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    min-height: 44px;
+    padding: 14px 16px;
+    background: var(--bg-cream);
+    color: var(--ink);
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 300;
+    outline: none;
+  }
+
+  .newsletter-input::placeholder {
+    color: #66665d;
+  }
+
+  .newsletter-btn {
+    border: 1px solid var(--rule-charcoal);
+  }
+
+  .newsletter-feedback {
+    margin-top: 14px;
+    min-height: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--bg-sage);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--bg-charcoal);
+    color: var(--ink-light);
+    border-top: 1px solid var(--rule-charcoal);
+    padding: 32px 0 24px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-right: 1px solid var(--rule-charcoal);
+    padding-right: 32px;
+  }
+
+  .footer-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--ink-light);
+    width: fit-content;
+  }
+
+  .footer-link:hover {
+    text-decoration: underline;
+  }
+
+  .footer-right {
+    padding-left: 32px;
+  }
+
+  .footer-brand {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  .footer-about {
+    margin-top: 14px;
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  .footer-contact-label {
+    margin-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--ink-light);
+  }
+
+  .footer-email {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  .footer-bottom {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--ink-light);
+  }
+
+  /* Modals (Product Detail & Cart Drawer) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(48, 46, 46, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--bg-page);
+    border: 1.4px solid var(--ink);
+    border-radius: 12px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    border: 1px solid var(--rule-card);
+    background: var(--bg-page);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .product-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-modal-img {
+    background: var(--img-pack);
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--rule-dark);
+  }
+
+  .product-modal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-modal-body {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .spec-list {
+    list-style: none;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 300;
+  }
+
+  /* Cart Drawer */
+  .cart-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(48, 46, 46, 0.5);
+    display: none;
+    justify-content: flex-end;
+    z-index: 110;
+  }
+
+  .cart-backdrop.open {
+    display: flex;
+  }
+
+  .cart-drawer {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--bg-page);
+    border-left: 1.4px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--rule-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .cart-item-thumb {
+    width: 64px;
+    height: 64px;
+    background: var(--img-pack);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cart-qty-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--rule-card);
+    background: var(--bg-page);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .cart-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--rule-dark);
+    background: var(--bg-cream);
+  }
+
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .latest-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .latest-grid .product-card:nth-child(2n) {
+      border-right: none;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .nav-links {
+      display: none;
+    }
+    .nav-menu-btn {
+      display: inline-flex;
+    }
+    .hero-ring {
+      grid-template-columns: 1fr;
+    }
+    .hero-left {
+      border-right: none;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .hero-right {
+      height: 360px;
+    }
+    .hero-headline {
+      font-size: 44px;
+      line-height: 48px;
+      letter-spacing: -1.5px;
+    }
+    .section-title {
+      font-size: 34px;
+      line-height: 38px;
+    }
+    .statement-heading {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    .categories-ring {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .category-tile {
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .bestsellers-bleed-wrap .product-card {
+      width: 78vw;
+    }
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .featured-tab {
+      width: auto;
+      flex: 1;
+    }
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
+    .featured-info {
+      padding-bottom: 12px;
+    }
+    .featured-cutout {
+      height: 380px;
+    }
+    .laundry-ring {
+      grid-template-columns: 1fr;
+    }
+    .laundry-photo {
+      height: 300px;
+      border-right: none;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .footer-left {
+      border-right: none;
+      border-bottom: 1px solid var(--rule-charcoal);
+      padding-right: 0;
+      padding-bottom: 24px;
+    }
+    .footer-right {
+      padding-left: 0;
+    }
+    .product-modal-grid {
+      grid-template-columns: 1fr;
+    }
+    .product-modal-img {
+      border-right: none;
+      border-bottom: 1px solid var(--rule-dark);
+      min-height: 240px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      --margin-page: 16px;
+    }
+    .categories-ring {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .latest-grid {
+      grid-template-columns: 1fr;
+    }
+    .latest-grid .product-card {
+      border-right: none;
+    }
+    .featured-tabs {
+      flex-direction: column;
+    }
+    .newsletter-form {
+      flex-direction: column;
+    }
+    .newsletter-band {
+      padding: 96px 16px 80px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+    .btn-primary, .btn-add-sm {
+      transition: background-color 150ms ease !important;
+    }
+    .nav-link::after, .nav-cart-btn::after {
+      transition: transform 180ms ease-out !important;
+    }
+    .site-nav::after,
+    .category-tile::before {
+      transform: scale(1) !important;
+    }
+    .hero-ring, .hero-line, .hero-copy-group, .category-art img, .product-card, .value-icon, .featured-cutout {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav" id="top">
+    <a href="#top" class="wordmark">PREMIUM <span>HOME</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#latest-products" class="nav-link">SHOP</a>
+        <a href="#why-choose-us" class="nav-link">ABOUT</a>
+        <a href="#footer" class="nav-link">CONTACT</a>
+      </nav>
+      <button type="button" class="nav-cart-btn" id="openCartBtn">CART (<span id="cartCount">0</span>)</button>
+      <button type="button" class="nav-menu-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu">
+        MENU
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu-panel" id="mobileMenu">
+      <a href="#latest-products" class="nav-link mobile-nav-item">SHOP</a>
+      <a href="#why-choose-us" class="nav-link mobile-nav-item">ABOUT</a>
+      <a href="#footer" class="nav-link mobile-nav-item">CONTACT</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="page-wrap">
+        <div class="ringed-band hero-ring">
+          <div class="hero-left">
+            <h1 class="hero-headline">
+              <span class="hero-line-mask"><span class="hero-line l1">Make Your Home</span></span>
+              <span class="hero-line-mask"><span class="hero-line l2">Smarter, Cleaner &amp;</span></span>
+              <span class="hero-line-mask"><span class="hero-line l3">Better.</span></span>
+            </h1>
+            <div class="hero-copy-group">
+              <p class="hero-desc">Upgrade your everyday routine with high-quality household essentials designed for convenience, durability, and a cleaner living space.</p>
+              <a href="#best-sellers" class="btn-primary hero-cta">
+                Explore Products
+                <svg class="arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right">
+            <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/0.jpg" data-img="0" alt="Studio kitchen still life with sage-green ribbed jug, cup, glass bowl, soap bar on sponge, and wooden scrub brush on a beige stone counter">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="categories-section" aria-label="Product Categories">
+      <div class="page-wrap">
+        <div class="ringed-band categories-ring" id="categoriesGrid">
+          <button type="button" class="category-tile" data-category="Kitchen">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/1.webp" data-img="1" alt="illustration: flat botanical potted aloe with pointed leaves in deep forest green on near-white">
+            </div>
+            <span class="category-label">KITCHEN</span>
+          </button>
+          <button type="button" class="category-tile" data-category="Bathroom">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/2.webp" data-img="1" alt="illustration: flat botanical trailing pothos over a dark planter in forest green">
+            </div>
+            <span class="category-label">BATHROOM</span>
+          </button>
+          <button type="button" class="category-tile" data-category="Laundry">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/3.webp" data-img="1" alt="illustration: flat botanical upright snake plant in a pale pot">
+            </div>
+            <span class="category-label">LAUNDRY</span>
+          </button>
+          <button type="button" class="category-tile" data-category="Storage">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/4.webp" data-img="1" alt="illustration: flat botanical broad monstera leaf in a dark pot">
+            </div>
+            <span class="category-label">STORAGE</span>
+          </button>
+          <button type="button" class="category-tile" data-category="Organization">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/5.webp" data-img="1" alt="illustration: flat botanical leafy fiddle-leaf tree in a simple pot">
+            </div>
+            <span class="category-label">ORGANIZATION</span>
+          </button>
+          <button type="button" class="category-tile" data-category="Cleaning">
+            <div class="category-art">
+              <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/6.webp" data-img="1" alt="illustration: flat botanical spiky cactus in a pale pot">
+            </div>
+            <span class="category-label">CLEANING</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="bestsellers-section" id="best-sellers">
+      <div class="page-wrap">
+        <div class="section-header-row">
+          <h2 class="section-title">BEST SELLERS</h2>
+          <div class="carousel-controls">
+            <button type="button" class="round-arrow-btn prev" id="bsPrevBtn" aria-label="Previous best sellers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="round-arrow-btn next" id="bsNextBtn" aria-label="Next best sellers">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="bestsellers-bleed-wrap" id="bestsellersWrap">
+        <div class="bestsellers-track" id="bestsellersTrack"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="values-band" id="why-choose-us">
+      <div class="page-wrap">
+        <p class="eyebrow-mono">WHY CHOOSE US</p>
+        <h2 class="statement-heading values-heading">Premium quality products designed to make your home cleaner, smarter, and more organized.</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="5"></circle>
+              <polyline points="9 13.5 8 21 12 19 16 21 15 13.5"></polyline>
+            </svg>
+            <span class="value-label">QUALITY PRODUCTS</span>
+          </div>
+          <div class="value-item">
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12l-8 8-9-9V3h8l9 9z"></path>
+              <line x1="7" y1="7" x2="9" y2="9"></line>
+              <line x1="9" y1="7" x2="7" y2="9"></line>
+            </svg>
+            <span class="value-label">AFFORDABLE PRICES</span>
+          </div>
+          <div class="value-item">
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3C8 8.5 6 12 6 15a6 6 0 0 0 12 0c0-3-2-6.5-6-12z"></path>
+              <path d="M12 11v7"></path>
+              <path d="M12 14l3-2"></path>
+            </svg>
+            <span class="value-label">ECO-FRIENDLY OPTIONS</span>
+          </div>
+          <div class="value-item">
+            <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
+              <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
+              <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line>
+              <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line>
+            </svg>
+            <span class="value-label">RELIABLE CUSTOMER SUPPORT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product -->
+    <section class="featured-section" id="featured-product">
+      <div class="page-wrap">
+        <div class="ringed-band featured-ring" id="featuredRing">
+          <p class="eyebrow-mono">FEATURED PRODUCT</p>
+          <div class="featured-tabs" role="tablist">
+            <button type="button" class="featured-tab active" role="tab" aria-selected="true" data-featured-id="laundry-detergent">LAUNDRY DETERGENT</button>
+            <button type="button" class="featured-tab" role="tab" aria-selected="false" data-featured-id="dishwashing-liquid">DISHWASHING LIQUID</button>
+          </div>
+          <div class="featured-grid">
+            <div class="featured-info">
+              <p class="eyebrow-mono" id="featuredName">LAUNDRY DETERGENT</p>
+              <div class="rating-inline featured-rating" id="featuredRating"></div>
+              <p class="featured-price" id="featuredPrice">$30.00</p>
+              <p class="featured-desc" id="featuredDesc">Long-Lasting Freshness: Advanced formula keeps clothes smelling clean for weeks.</p>
+              <button type="button" class="btn-primary featured-cta" id="featuredAddBtn" data-id="laundry-detergent">ADD TO CART</button>
+            </div>
+            <div class="featured-visual">
+              <img class="featured-cutout" id="featuredImg" src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/7.webp" data-img="3" alt="cutout: tall pale-mint rectangular laundry-detergent bottle with rounded shoulders and screw cap">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Products -->
+    <section class="latest-section" id="latest-products">
+      <div class="page-wrap">
+        <div class="section-header-row">
+          <h2 class="section-title">LATEST PRODUCTS</h2>
+          <div class="catalogue-controls" aria-label="Filter and sort products">
+            <input type="search" id="searchInput" class="cat-input" placeholder="Search products..." aria-label="Search products by name">
+            <select id="categoryFilter" class="cat-select" aria-label="Filter by category">
+              <option value="ALL">ALL CATEGORIES</option>
+              <option value="Kitchen">KITCHEN</option>
+              <option value="Bathroom">BATHROOM</option>
+              <option value="Laundry">LAUNDRY</option>
+              <option value="Storage">STORAGE</option>
+              <option value="Organization">ORGANIZATION</option>
+              <option value="Cleaning">CLEANING</option>
+            </select>
+            <select id="ratingFilter" class="cat-select" aria-label="Filter by minimum rating">
+              <option value="0">ALL RATINGS</option>
+              <option value="4.5">4.5+ STARS</option>
+              <option value="5">5.0 STARS</option>
+            </select>
+            <select id="priceSort" class="cat-select" aria-label="Sort by price">
+              <option value="default">SORT: FEATURED</option>
+              <option value="asc">PRICE: LOW TO HIGH</option>
+              <option value="desc">PRICE: HIGH TO LOW</option>
+            </select>
+          </div>
+        </div>
+        <div class="ringed-band latest-grid-ring">
+          <div class="latest-grid" id="latestGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laundry Room Banner -->
+    <section class="laundry-section">
+      <div class="page-wrap">
+        <div class="ringed-band laundry-ring">
+          <div class="laundry-photo">
+            <img src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/8.jpg" data-img="5" alt="Laundry-room still life with mint-green folded towel, dark-green ribbed brush, and two pale-green laundry detergent bottles on a warm beige counter">
+          </div>
+          <div class="laundry-copy">
+            <p class="eyebrow-mono">SHOP LAUNDRY ROOM</p>
+            <h2 class="statement-heading laundry-heading">Keep your laundry<br>supplies fresh,<br>clean, and<br>organized.</h2>
+            <button type="button" class="btn-primary laundry-cta" id="shopLaundryBtn">SHOP NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section" id="reviews">
+      <div class="page-wrap">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">“The Premium Home products completely changed my cleaning routine. Everything feels more organized and much easier to maintain.”</p>
+            <div class="review-meta">
+              <p class="review-author">EMMA B.</p>
+              <div class="rating-inline review-rating" data-rating="5.0"></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">“I love how stylish and functional these household items are. They improve both the look and organization of my home.”</p>
+            <div class="review-meta">
+              <p class="review-author">JASON M.</p>
+              <div class="rating-inline review-rating" data-rating="4.5"></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">“High-quality materials and thoughtful designs make daily tasks faster and more convenient. Highly recommended!”</p>
+            <div class="review-meta">
+              <p class="review-author">SOPHIE T.</p>
+              <div class="rating-inline review-rating" data-rating="5.0"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-band" id="newsletter">
+      <div class="newsletter-inner">
+        <p class="eyebrow-mono">NEWSLETTER</p>
+        <h2 class="statement-heading newsletter-heading">Subscribe to our newsletter</h2>
+        <p class="newsletter-desc">Get exclusive offers, product updates, and organization tips delivered straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Email address" required aria-label="Email address">
+          <button type="submit" class="btn-primary newsletter-btn">SUBSCRIBE</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="page-wrap">
+      <div class="footer-top">
+        <div class="footer-left">
+          <a href="#top" class="footer-link">HOME</a>
+          <a href="#latest-products" class="footer-link">SHOP</a>
+          <a href="#why-choose-us" class="footer-link">ABOUT</a>
+          <a href="#newsletter" class="footer-link">CONTACT</a>
+        </div>
+        <div class="footer-right">
+          <p class="footer-brand">Premium Home</p>
+          <p class="footer-about">Premium Home creates modern household essentials designed to make your space cleaner, smarter, and more organized.</p>
+          <p class="footer-contact-label">CONTACT</p>
+          <a href="mailto:support@premiumhome.com" class="footer-email">support@premiumhome.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Premium Home. All rights reserved.</p>
+        <a href="#footer" class="footer-link">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close product details">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="product-modal-grid">
+        <div class="product-modal-img">
+          <img id="modalImg" src="https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/9.jpg" alt="">
+        </div>
+        <div class="product-modal-body">
+          <p class="eyebrow-mono" id="modalCategory"></p>
+          <h3 class="section-title" style="font-size: 28px; line-height: 32px;" id="modalTitle"></h3>
+          <div class="rating-inline" id="modalRating"></div>
+          <p class="featured-price" id="modalPrice" style="margin-top: 0;"></p>
+          <p class="eyebrow-mono" id="modalAvailability" style="color: #555555;"></p>
+          <p class="featured-desc" id="modalDesc" style="margin-top: 0;"></p>
+          <ul class="spec-list" id="modalSpecs"></ul>
+          <button type="button" class="btn-primary" id="modalAddBtn" style="margin-top: 8px;">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <span class="eyebrow-mono">YOUR CART</span>
+        <button type="button" class="modal-close" id="closeCartBtn" style="position: static;" aria-label="Close cart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>TOTAL</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button type="button" class="btn-primary" id="checkoutBtn" style="width: 100%;">CHECKOUT</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  // Centralized Product Database
+  const PRODUCTS = [
+    {
+      id: "dishwashing-liquid",
+      name: "DISHWASHING LIQUID",
+      category: "Kitchen",
+      price: 18.00,
+      rating: 4.5,
+      availability: "In Stock",
+      description: "Plant-derived grease-cutting formula with botanical extracts that leaves glassware spotless and hands soft.",
+      specs: ["Volume: 500 ml", "Scent: Citrus & Sage", "Biodegradable formula", "Recyclable bottle"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/10.jpg",
+      dataImg: "2",
+      alt: "illustration: translucent blue dishwashing liquid bottle with blue cap on pale grey",
+      bestseller: true,
+      latest: false
+    },
+    {
+      id: "floor-cleaner",
+      name: "FLOOR CLEANER",
+      category: "Cleaning",
+      price: 24.00,
+      rating: 4.0,
+      availability: "In Stock",
+      description: "Streak-free multi-surface floor cleaner safe for sealed hardwood, stone, and ceramic tile.",
+      specs: ["Volume: 750 ml", "Scent: Soft Lavender", "Zero residue", "Trigger sprayer included"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/11.jpg",
+      dataImg: "2",
+      alt: "illustration: lavender floor cleaner bottle with trigger sprayer on pale grey",
+      bestseller: true,
+      latest: false
+    },
+    {
+      id: "laundry-detergent",
+      name: "LAUNDRY DETERGENT",
+      category: "Laundry",
+      price: 30.00,
+      rating: 5.0,
+      availability: "In Stock",
+      description: "Long-Lasting Freshness: Advanced formula keeps clothes smelling clean for weeks.",
+      specs: ["Volume: 1000 ml (40 loads)", "Cold-water active", "Dermatologist tested", "Concentrated plant enzymes"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/9.jpg",
+      cutoutImage: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/7.webp",
+      dataImg: "2",
+      alt: "illustration: green laundry detergent bottle on pale grey",
+      bestseller: true,
+      latest: false
+    },
+    {
+      id: "kitchen-organizer",
+      name: "KITCHEN ORGANIZER",
+      category: "Organization",
+      price: 25.00,
+      rating: 4.0,
+      availability: "In Stock",
+      description: "Modular dark-olive countertop container with a slotted lid for utensils, sponges, and pantry essentials.",
+      specs: ["Material: Matte recycled resin", "Dimensions: 22 x 12 x 10 cm", "Removable divider", "Dishwasher safe"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/12.jpg",
+      bestsellerImage: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/13.jpg",
+      dataImg: "4",
+      alt: "illustration: dark olive rectangular kitchen organizer container with slotted lid on pale grey",
+      bestseller: true,
+      latest: true
+    },
+    {
+      id: "cleaning-brush",
+      name: "CLEANING BRUSH",
+      category: "Cleaning",
+      price: 15.00,
+      rating: 4.5,
+      availability: "In Stock",
+      description: "Ribbed dark-green cylindrical scrub brush with an ergonomic natural beechwood handle.",
+      specs: ["Handle: FSC beechwood", "Bristles: Stiff plant fiber", "Replaceable head", "Hanging cord included"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/14.jpg",
+      dataImg: "4",
+      alt: "illustration: ribbed dark-green cylindrical cleaning brush with wooden handle on pale grey",
+      bestseller: false,
+      latest: true
+    },
+    {
+      id: "bathroom-accessories",
+      name: "BATHROOM ACCESSORIES",
+      category: "Bathroom",
+      price: 20.00,
+      rating: 4.5,
+      availability: "In Stock",
+      description: "Minimalist low-profile vanity tray and dispenser set designed to keep sinks tidy and dry.",
+      specs: ["Material: Stone-composite matte finish", "Water-resistant base", "Non-slip silicone feet", "Easy-wipe surface"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/15.jpg",
+      bestsellerImage: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/16.jpg",
+      dataImg: "4",
+      alt: "illustration: low dark-olive rectangular bathroom accessory on pale grey",
+      bestseller: true,
+      latest: true
+    },
+    {
+      id: "storage-container",
+      name: "STORAGE CONTAINER",
+      category: "Storage",
+      price: 28.00,
+      rating: 5.0,
+      availability: "In Stock",
+      description: "Airtight stackable square storage container engineered for dry goods, laundry pods, or closet organization.",
+      specs: ["Capacity: 2.4 L", "Silicone airtight seal", "Stackable lid geometry", "BPA-free construction"],
+      image: "https://tryjuice.ai/api/photos/0003097e-7775-4ad1-a9a7-00dfafb9ca5b/17.jpg",
+      dataImg: "4",
+      alt: "illustration: dark-green square storage container on pale grey",
+      bestseller: false,
+      latest: true
+    }
+  ];
+
+  // Star SVG helper
+  function starSvg(type) {
+    if (type === "full") {
+      return '<svg width="11" height="11" viewBox="0 0 24 24" fill="#302e2e" stroke="#302e2e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+    }
+    return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#302e2e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+  }
+
+  function renderRatingHtml(rating) {
+    return starSvg("full") + '<span>' + rating.toFixed(1) + '</span>';
+  }
+
+  // Render review ratings
+  document.querySelectorAll(".review-rating").forEach(function(el) {
+    var val = parseFloat(el.getAttribute("data-rating")) || 5.0;
+    el.innerHTML = renderRatingHtml(val);
+  });
+
+  // Render Best Sellers
+  const bestsellersTrack = document.getElementById("bestsellersTrack");
+  function renderBestSellers() {
+    const items = PRODUCTS.filter(function(p) { return p.bestseller; });
+    bestsellersTrack.innerHTML = items.map(function(p) {
+      const imgUrl = p.bestsellerImage || p.image;
+      return (
+        '<article class="product-card">' +
+          '<div class="product-art-frame" data-open-product="' + p.id + '">' +
+            '<img src="' + imgUrl + '" data-img="2" alt="' + p.alt + '">' +
+          '</div>' +
+          '<div class="product-strip-top">' +
+            '<button type="button" class="product-name-btn" data-open-product="' + p.id + '">' + p.name + '</button>' +
+            '<span class="rating-inline">' + renderRatingHtml(p.rating) + '</span>' +
+          '</div>' +
+          '<div class="product-strip-bottom">' +
+            '<span class="product-price">$' + p.price.toFixed(2) + '</span>' +
+            '<button type="button" class="btn-add-sm" data-add-cart="' + p.id + '">ADD TO CART</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  // Render Latest / Filterable Catalogue
+  const latestGrid = document.getElementById("latestGrid");
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const ratingFilter = document.getElementById("ratingFilter");
+  const priceSort = document.getElementById("priceSort");
+
+  function renderLatestProducts() {
+    const query = searchInput.value.trim().toLowerCase();
+    const cat = categoryFilter.value;
+    const minRating = parseFloat(ratingFilter.value) || 0;
+    const sort = priceSort.value;
+
+    const isFiltering = query !== "" || cat !== "ALL" || minRating > 0 || sort !== "default";
+    let list = isFiltering ? PRODUCTS.slice() : PRODUCTS.filter(function(p) { return p.latest; });
+
+    if (query) {
+      list = list.filter(function(p) {
+        return p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+      });
+    }
+    if (cat !== "ALL") {
+      list = list.filter(function(p) { return p.category === cat; });
+    }
+    if (minRating > 0) {
+      list = list.filter(function(p) { return p.rating >= minRating; });
+    }
+    if (sort === "asc") {
+      list.sort(function(a, b) { return a.price - b.price; });
+    } else if (sort === "desc") {
+      list.sort(function(a, b) { return b.price - a.price; });
+    }
+
+    if (list.length === 0) {
+      latestGrid.innerHTML = '<div class="empty-state">NO PRODUCTS MATCH YOUR CURRENT FILTERS. TRY CLEARING YOUR SEARCH OR CATEGORY.</div>';
+      return;
+    }
+
+    latestGrid.innerHTML = list.map(function(p) {
+      return (
+        '<article class="product-card">' +
+          '<div class="product-art-frame" data-open-product="' + p.id + '">' +
+            '<img src="' + p.image + '" data-img="' + p.dataImg + '" alt="' + p.alt + '">' +
+          '</div>' +
+          '<div class="product-strip-top">' +
+            '<button type="button" class="product-name-btn" data-open-product="' + p.id + '">' + p.name + '</button>' +
+            '<span class="rating-inline">' + renderRatingHtml(p.rating) + '</span>' +
+          '</div>' +
+          '<div class="product-strip-bottom">' +
+            '<span class="product-price">$' + p.price.toFixed(2) + '</span>' +
+            '<button type="button" class="btn-add-sm" data-add-cart="' + p.id + '">ADD TO CART</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+    latestGrid.classList.add("in-view");
+  }
+
+  searchInput.addEventListener("input", renderLatestProducts);
+  categoryFilter.addEventListener("change", renderLatestProducts);
+  ratingFilter.addEventListener("change", renderLatestProducts);
+  priceSort.addEventListener("change", renderLatestProducts);
+
+  // Category Tiles click -> filter and scroll
+  document.querySelectorAll(".category-tile").forEach(function(tile) {
+    tile.addEventListener("click", function() {
+      const cat = tile.getAttribute("data-category");
+      document.querySelectorAll(".category-tile").forEach(function(t) { t.classList.remove("active"); });
+      tile.classList.add("active");
+      categoryFilter.value = cat;
+      renderLatestProducts();
+      document.getElementById("latest-products").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // Laundry Banner Shop Now -> filter Laundry
+  document.getElementById("shopLaundryBtn").addEventListener("click", function() {
+    categoryFilter.value = "Laundry";
+    renderLatestProducts();
+    document.getElementById("latest-products").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Best Sellers Carousel arrows
+  const bsWrap = document.getElementById("bestsellersWrap");
+  document.getElementById("bsPrevBtn").addEventListener("click", function() {
+    bsWrap.scrollBy({ left: -280, behavior: "smooth" });
+  });
+  document.getElementById("bsNextBtn").addEventListener("click", function() {
+    bsWrap.scrollBy({ left: 280, behavior: "smooth" });
+  });
+
+  // Featured Product Tabs
+  const featuredName = document.getElementById("featuredName");
+  const featuredRating = document.getElementById("featuredRating");
+  const featuredPrice = document.getElementById("featuredPrice");
+  const featuredDesc = document.getElementById("featuredDesc");
+  const featuredAddBtn = document.getElementById("featuredAddBtn");
+  const featuredImg = document.getElementById("featuredImg");
+
+  function setFeaturedProduct(id) {
+    const prod = PRODUCTS.find(function(p) { return p.id === id; });
+    if (!prod) return;
+    featuredName.textContent = prod.name;
+    featuredRating.innerHTML = renderRatingHtml(prod.rating);
+    featuredPrice.textContent = "$" + prod.price.toFixed(2);
+    featuredDesc.textContent = prod.description;
+    featuredAddBtn.setAttribute("data-id", prod.id);
+    featuredImg.src = prod.cutoutImage || prod.image;
+    featuredImg.alt = "cutout: " + prod.name.toLowerCase() + " bottle";
+  }
+
+  document.querySelectorAll(".featured-tab").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      document.querySelectorAll(".featured-tab").forEach(function(t) {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      setFeaturedProduct(tab.getAttribute("data-featured-id"));
+    });
+  });
+
+  // Cart State & UI
+  let cart = [];
+  const cartCountEl = document.getElementById("cartCount");
+  const cartItemsEl = document.getElementById("cartItems");
+  const cartTotalEl = document.getElementById("cartTotal");
+  const cartBackdrop = document.getElementById("cartBackdrop");
+
+  function addToCart(productId, triggerBtn) {
+    const prod = PRODUCTS.find(function(p) { return p.id === productId; });
+    if (!prod) return;
+    const existing = cart.find(function(item) { return item.id === productId; });
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+    }
+    updateCartUI();
+    if (triggerBtn) {
+      const orig = triggerBtn.textContent;
+      triggerBtn.textContent = "ADDED";
+      setTimeout(function() { triggerBtn.textContent = orig; }, 900);
+    }
+  }
+
+  function updateCartUI() {
+    const totalCount = cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+    const totalPrice = cart.reduce(function(sum, item) { return sum + item.price * item.qty; }, 0);
+    cartCountEl.textContent = String(totalCount);
+    cartTotalEl.textContent = "$" + totalPrice.toFixed(2);
+
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p class="eyebrow-mono" style="color: #66665d;">Your cart is empty.</p>';
+      return;
+    }
+
+    cartItemsEl.innerHTML = cart.map(function(item) {
+      return (
+        '<div class="cart-item">' +
+          '<img class="cart-item-thumb" src="' + item.image + '" alt="' + item.name + '">' +
+          '<div class="cart-item-info">' +
+            '<span class="eyebrow-mono">' + item.name + '</span>' +
+            '<span class="product-price">$' + (item.price * item.qty).toFixed(2) + '</span>' +
+            '<div class="cart-qty-row">' +
+              '<button type="button" class="qty-btn" data-qty-dec="' + item.id + '">-</button>' +
+              '<span class="eyebrow-mono">' + item.qty + '</span>' +
+              '<button type="button" class="qty-btn" data-qty-inc="' + item.id + '">+</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  cartItemsEl.addEventListener("click", function(e) {
+    const inc = e.target.getAttribute("data-qty-inc");
+    const dec = e.target.getAttribute("data-qty-dec");
+    if (inc) {
+      const item = cart.find(function(i) { return i.id === inc; });
+      if (item) item.qty += 1;
+      updateCartUI();
+    } else if (dec) {
+      const idx = cart.findIndex(function(i) { return i.id === dec; });
+      if (idx > -1) {
+        cart[idx].qty -= 1;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+  });
+
+  document.getElementById("openCartBtn").addEventListener("click", function() {
+    cartBackdrop.classList.add("open");
+  });
+  document.getElementById("closeCartBtn").addEventListener("click", function() {
+    cartBackdrop.classList.remove("open");
+  });
+  cartBackdrop.addEventListener("click", function(e) {
+    if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+  });
+  document.getElementById("checkoutBtn").addEventListener("click", function() {
+    if (cart.length === 0) return;
+    cart = [];
+    updateCartUI();
+    cartItemsEl.innerHTML = '<p class="eyebrow-mono">Thank you for your order.</p>';
+  });
+
+  // Product Detail Modal
+  const productModal = document.getElementById("productModal");
+  const modalImg = document.getElementById("modalImg");
+  const modalCategory = document.getElementById("modalCategory");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalRating = document.getElementById("modalRating");
+  const modalPrice = document.getElementById("modalPrice");
+  const modalAvailability = document.getElementById("modalAvailability");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalSpecs = document.getElementById("modalSpecs");
+  const modalAddBtn = document.getElementById("modalAddBtn");
+
+  function openProductModal(id) {
+    const prod = PRODUCTS.find(function(p) { return p.id === id; });
+    if (!prod) return;
+    modalImg.src = prod.image;
+    modalImg.alt = prod.alt;
+    modalCategory.textContent = prod.category.toUpperCase();
+    modalTitle.textContent = prod.name;
+    modalRating.innerHTML = renderRatingHtml(prod.rating);
+    modalPrice.textContent = "$" + prod.price.toFixed(2);
+    modalAvailability.textContent = "AVAILABILITY: " + prod.availability.toUpperCase();
+    modalDesc.textContent = prod.description;
+    modalSpecs.innerHTML = prod.specs.map(function(s) { return '<li>— ' + s + '</li>'; }).join("");
+    modalAddBtn.setAttribute("data-id", prod.id);
+    productModal.classList.add("open");
+  }
+
+  document.getElementById("closeProductModal").addEventListener("click", function() {
+    productModal.classList.remove("open");
+  });
+  productModal.addEventListener("click", function(e) {
+    if (e.target === productModal) productModal.classList.remove("open");
+  });
+
+  // Delegated clicks for Add to Cart and Product Details
+  document.addEventListener("click", function(e) {
+    const addTarget = e.target.closest("[data-add-cart]");
+    if (addTarget) {
+      addToCart(addTarget.getAttribute("data-add-cart"), addTarget);
+      return;
+    }
+    const openTarget = e.target.closest("[data-open-product]");
+    if (openTarget) {
+      openProductModal(openTarget.getAttribute("data-open-product"));
+    }
+  });
+
+  featuredAddBtn.addEventListener("click", function() {
+    addToCart(featuredAddBtn.getAttribute("data-id"), featuredAddBtn);
+  });
+
+  modalAddBtn.addEventListener("click", function() {
+    addToCart(modalAddBtn.getAttribute("data-id"), modalAddBtn);
+  });
+
+  // Mobile Menu
+  const menuToggleBtn = document.getElementById("menuToggleBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  menuToggleBtn.addEventListener("click", function() {
+    const isOpen = mobileMenu.classList.toggle("open");
+    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.querySelectorAll(".mobile-nav-item").forEach(function(link) {
+    link.addEventListener("click", function() {
+      mobileMenu.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Newsletter Form
+  document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const emailInput = document.getElementById("newsletterEmail");
+    const feedback = document.getElementById("newsletterFeedback");
+    const val = emailInput.value.trim();
+    if (!val || !val.includes("@")) {
+      feedback.textContent = "Please enter a valid email address.";
+      return;
+    }
+    feedback.textContent = "Subscribed. Welcome to Premium Home.";
+    emailInput.value = "";
+  });
+
+  // Scroll Reveal Observer
+  const revealTargets = [
+    document.getElementById("categoriesGrid"),
+    document.getElementById("bestsellersWrap"),
+    document.getElementById("why-choose-us"),
+    document.getElementById("featuredRing"),
+    document.getElementById("latestGrid")
+  ];
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(function(el) { if (el) io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el) { if (el) el.classList.add("in-view"); });
+  }
+
+  // Initial Render
+  renderBestSellers();
+  renderLatestProducts();
+  setFeaturedProduct("laundry-detergent");
+  updateCartUI();
+})();
+</script>
+</body>
+</html>
